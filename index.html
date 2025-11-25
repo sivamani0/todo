@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whey Protein Product Page</title>
+
+<style>
+
+/* ---------------------------------- GLOBAL ---------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    background: #fafafa;
+    font-family: "Segoe UI", sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ---------------------------------- NAVBAR ---------------------------------- */
+
+.navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-logo {
+    font-size: 22px;
+    font-weight: 300;
+    color: #2b2b2b;
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu button {
+    background: none;
+    border: none;
+    font-size: 15px;
+    color: #555;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.nav-menu button:hover {
+    color: #000;
+}
+
+/* ---------------------------------- PRODUCT SECTION ---------------------------------- */
+
+.product-area {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.main-img {
+    width: 480px;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.thumb-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.thumb-row img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.thumb-row img:hover {
+    border-color: #ff5f7e;
+}
+
+.sale-tag {
+    background: #222;
+    padding: 6px 12px;
+    color: white;
+    font-size: 13px;
+    border-radius: 6px;
+    position: absolute;
+    margin: 10px;
+}
+
+.product-info h1 {
+    font-size: 26px;
+}
+
+.rating-chip {
+    background: #ffe4ea;
+    padding: 10px;
+    width: fit-content;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.price-box {
+    margin: 18px 0;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #777;
+    margin-right: 5px;
+}
+
+.new-price {
+    color: #000;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.action-btn {
+    background: black;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+.buy-btn {
+    background: white;
+    color: black;
+    border: 2px solid #000;
+}
+
+.buy-btn:hover {
+    background: black;
+    color: white;
+}
+
+.wishlist-share {
+    display: flex;
+    gap: 25px;
+    margin-top: 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.offer-box {
+    background: #fff7ec;
+    padding: 14px;
+    border: 1px solid #f0c294;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.copy-code {
+    float: right;
+    background: #ff4f70;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ---------------------------------- PRODUCT DETAILS ---------------------------------- */
+
+.details-box {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 14px;
+    margin-top: 40px;
+    display: flex;
+    gap: 80px;
+    border: 1px solid #eee;
+}
+
+.details-box h3 {
+    margin-bottom: 12px;
+}
+
+.details-box p, li {
+    font-size: 14px;
+}
+
+/* ---------------------------------- REVIEW SECTION ---------------------------------- */
+
+.review-section {
+    margin-top: 60px;
+}
+
+.review-title {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.review-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.summary-left h1 {
+    font-size: 48px;
+    margin: 0;
+}
+
+.summary-stars {
+    color: #ffc95e;
+    font-size: 22px;
+}
+
+.review-count {
+    background: #ffe4ea;
+    padding: 6px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rating-bar {
+    width: 260px;
+    height: 10px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 10px;
+    background: #79d279;
+}
+
+.count {
+    font-size: 14px;
+}
+
+.view-toggle {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.toggle-btn {
+    padding: 7px 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.toggle-btn.active {
+    background: #ffc5cf;
+    border-color: #ff8096;
+}
+
+.customer-heading {
+    margin-top: 30px;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.review-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #f5f5f5;
+}
+
+.rev-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.rev-stars {
+    color: #f7c843;
+}
+
+.like-btn {
+    margin-top: 12px;
+    background: #ffe8ed;
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* ---------------------------------- PAGINATION ---------------------------------- */
+
+.pagination {
+    margin: 40px 0 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.page-btn {
+    padding: 8px 18px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.page-btn.active {
+    background: #ff7d8c;
+    color: #fff;
+    border-color: #ff7d8c;
+}
+
+/* ---------------------------------- REVIEW BUTTON ---------------------------------- */
+
+.write-review-btn {
+    display: block;
+    margin: auto;
+    padding: 16px 30px;
+    background: #222;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="navbar-inner">
+      <div class="nav-logo">WHEY PROTEIN POWDER</div>
+      <div class="nav-menu">
+        <button>Search</button>
+        <button>Account</button>
+        <button>Cart</button>
+        <button>Wishlist</button>
+      </div>
+  </div>
+</div>
+
+<div class="container">
+
+    <!-- PRODUCT SECTION -->
+    <div class="product-area">
+        <div>
+            <span class="sale-tag">Sale</span>
+            <img id="mainImage" class="main-img" 
+            src="https://www.jiomart.com/images/product/original/rvqbm3mzyt/nutriarc-premium-whey-protein-1kg-cafe-mocha-product-images-orvqbm3mzyt-p597534711-0-202301130804.jpg">
+
+            <div class="thumb-row">
+                <img onclick="changeImage(this.src)" src="https://www.jiomart.com/images/product/original/rvqbm3mzyt/nutriarc-premium-whey-protein-1kg-cafe-mocha-product-images-orvqbm3mzyt-p597534711-1-202301130804.jpg">
+                <img onclick="changeImage(this.src)" src="https://www.jiomart.com/images/product/original/rvqbm3mzyt/nutriarc-premium-whey-protein-1kg-cafe-mocha-product-images-orvqbm3mzyt-p597534711-2-202301130804.jpg">
+                <img onclick="changeImage(this.src)" src="https://www.jiomart.com/images/product/original/rvqbm3mzyt/nutriarc-premium-whey-protein-1kg-cafe-mocha-product-images-orvqbm3mzyt-p597534711-3-202301130804.jpg">
+                <img onclick="changeImage(this.src)" src="https://www.jiomart.com/images/product/original/rvqbm3mzyt/nutriarc-premium-whey-protein-1kg-cafe-mocha-product-images-orvqbm3mzyt-p597534711-4-202301130804.jpg">
+            </div>
+        </div>
+
+        <div class="product-info">
+            <h1>Premium Whey Protein – 1kg | 24g Protein | Chocolate</h1>
+
+            <div class="rating-chip">
+                ⭐ 4.8 | 147 Reviews | 💪 2400 Sold
+            </div>
+
+            <div class="price-box">
+                <span class="old-price">₹2,499</span>
+                <span class="new-price">₹1,439</span>
+            </div>
+
+            <div class="action-btn">Add to cart</div>
+            <div class="action-btn buy-btn">Buy it now</div>
+
+            <div class="wishlist-share">
+                <span>♡ Add to wishlist</span>
+                <span>↗ Share</span>
+            </div>
+
+            <div class="offer-box">
+                🎁 Get ₹150 OFF above ₹999  
+                <span class="copy-code">FREE150</span>
+            </div>
+
+            <div class="offer-box">
+                💥 Get ₹300 OFF above ₹1499  
+                <span class="copy-code">FIT300</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <div class="details-box">
+        <div>
+            <h3>Specifications</h3>
+            <p><b>Protein:</b> 24g</p>
+            <p><b>Flavour:</b> Chocolate</p>
+            <p><b>Weight:</b> 1kg</p>
+            <p><b>Ideal For:</b> Muscle Gain</p>
+            <p><b>Mixing:</b> Instant</p>
+        </div>
+
+        <div>
+            <h3>Features</h3>
+            <ul>
+                <li>Fast muscle recovery</li>
+                <li>Low fat & zero sugar</li>
+                <li>Lab tested purity</li>
+                <li>Premium whey isolate</li>
+                <li>Enhanced digestion enzymes</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- REVIEWS SECTION -->
+    <section class="review-section">
+
+        <h2 class="review-title">CUSTOMER REVIEWS</h2>
+
+        <div class="review-summary">
+            <div class="summary-left">
+                <h1>4.8</h1>
+                <div class="summary-stars">★★★★★</div>
+                <div class="review-count">147 reviews</div>
+            </div>
+
+            <div class="summary-right">
+                <div class="rating-row">
+                    <span>★★★★★</span>
+                    <div class="rating-bar"><div class="fill" style="width: 67%;"></div></div>
+                    <span class="count">98 (67%)</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>★★★★☆</span>
+                    <div class="rating-bar"><div class="fill" style="width: 23%; background:#9cd36a"></div></div>
+                    <span class="count">34 (23%)</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>★★★☆☆</span>
+                    <div class="rating-bar"><div class="fill" style="width: 8%; background:#e3b35a"></div></div>
+                    <span class="count">12 (8%)</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>★★☆☆☆</span>
+                    <div class="rating-bar"><div class="fill" style="width: 1%; background:#f19898"></div></div>
+                    <span class="count">2 (1%)</span>
+                </div>
+
+                <div class="rating-row">
+                    <span>★☆☆☆☆</span>
+                    <div class="rating-bar"><div class="fill" style="width: 1%; background:#f19898"></div></div>
+                    <span class="count">1 (1%)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRID / LIST BUTTONS -->
+        <div class="view-toggle">
+            <button class="toggle-btn active">🔳 Grid</button>
+            <button class="toggle-btn">📄 List</button>
+        </div>
+
+        <h3 class="customer-heading">Customer Reviews (16)</h3>
+
+        <div class="review-grid">
+
+            <div class="review-card">
+                <div class="rev-head">
+                    <span class="rev-user">🧑 Priya Sharma</span>
+                    <span class="rev-stars">★★★★★</span>
+                    <span class="rev-time">2 days ago ✔️</span>
+                </div>
+                <h4>Absolutely amazing whey protein!</h4>
+                <p>"Tastes great, mixes instantly."</p>
+                <div class="like-btn">❤️ 12</div>
+            </div>
+
+            <div class="review-card">
+                <div class="rev-head">
+                    <span class="rev-user">🧑 Anita Mehta</span>
+                    <span class="rev-stars">★★★★★</span>
+                    <span class="rev-time">5 days ago ✔️</span>
+                </div>
+                <h4>Perfect for beginners</h4>
+                <p>"Light on stomach. Loved it!"</p>
+                <div class="like-btn">❤️ 8</div>
+            </div>
+
+            <div class="review-card">
+                <div class="rev-head">
+                    <span class="rev-user">🧑 Kavya Reddy</span>
+                    <span class="rev-stars">★★★★☆</span>
+                    <span class="rev-time">12 days ago ✔️</span>
+                </div>
+                <h4>Good quality</h4>
+                <p>"Slightly sweet but very effective."</p>
+                <div class="like-btn">❤️ 15</div>
+            </div>
+
+            <div class="review-card">
+                <div class="rev-head">
+                    <span class="rev-user">🧑 Sneha Patel</span>
+                    <span class="rev-stars">★★★★★</span>
+                    <span class="rev-time">18 days ago ✔️</span>
+                </div>
+                <h4>Best protein in this range</h4>
+                <p>"Loved the packaging & taste."</p>
+                <div class="like-btn">❤️ 23</div>
+            </div>
+
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+            <button class="page-btn">Previous</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">Next</button>
+        </div>
+
+        <button class="write-review-btn">WRITE A REVIEW</button>
+
+    </section>
+
+</div>
+
+<script>
+function changeImage(src) {
+    document.getElementById("mainImage").src = src;
+}
+</script>
+
+</body>
+</html>
